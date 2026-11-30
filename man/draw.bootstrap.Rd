@@ -81,7 +81,13 @@ for more information see Details.}
 identifier needs to be unique for each person throught the whole data set.
 Can be \code{NULL}.}
 
-\item{seed}{integer specifying the seed for the random number generator.}
+\item{seed}{integer specifying the seed for the random number generator. If
+\code{NULL} (the default), the seed is not changed and the bootstrap replicates
+are drawn using the current state of the random number generator. If a seed
+is given, it is set once before drawing, so that replicates for all
+\code{periods} and sampling stages are drawn from the same (reproducible) stream
+of random numbers. Note that for fully reproducible results
+\code{data.table::setDTthreads(1)} should be set.}
 
 \item{already.selected}{list of data.tables indicating if record was drawn
 in previous \code{period}. \code{length(already.selected)} must be equal to
@@ -151,7 +157,10 @@ and at the 2nd stage housholds are drawn in each municipality without
 stratification.
 \cr
 Bootstrap replicates are drawn for each survey period consecutively (\code{period}) using the
-function \link{rescaled.bootstrap}.
+function \link{rescaled.bootstrap}. If \code{seed} is supplied it is set once at the
+beginning, so that the replicates of all periods are drawn from one single
+stream of random numbers. Note that for fully reproducible results across
+sessions and machines \code{data.table::setDTthreads(1)} should be set.
 Bootstrap replicates are drawn consistently in the way that in each \code{period} and
 sampling stage always \eqn{\lfloor n/2 \rfloor} clusters are selected in each strata.
 \cr

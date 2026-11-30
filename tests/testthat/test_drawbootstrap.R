@@ -224,6 +224,21 @@ test_that("test return", {
   expect_true(all(dat.boot[, .SD, .SDcols = c(paste0("w", 1:2))] > 0))
 })
 
+test_that("test para - seed is reproducible over multiple periods", {
+  # regression test for a bug where the seed was not passed to
+  # rescaled.bootstrap() and the RNG was reseeded randomly for each period
+  setDTthreads(1)
+  dat.boot.1 <- draw.bootstrap(
+    eusilc, REP = 2, hid = "db030", weights = "db090", period = "year",
+    strata = "db040", totals = "N.households.all", seed = 42)
+  dat.boot.2 <- draw.bootstrap(
+    eusilc, REP = 2, hid = "db030", weights = "db090", period = "year",
+    strata = "db040", totals = "N.households.all", seed = 42)
+  expect_true(isTRUE(all.equal(
+    dat.boot.1[, mget(paste0("w", 1:2))],
+    dat.boot.2[, mget(paste0("w", 1:2))])))
+})
+
 
 
 

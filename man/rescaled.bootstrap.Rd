@@ -67,7 +67,10 @@ columns in \code{cluster}, \code{strata} and additionally 1:\code{REP} columns c
 Each of the data.tables corresponds to one of the sampling stages. First entry
 in the list corresponds to the first sampling stage and so on.}
 
-\item{seed}{integer specifying the seed for the random number generator.}
+\item{seed}{integer specifying the seed for the random number generator. If
+\code{NULL} (the default), the seed is not changed and the bootstrap replicates
+are drawn using the current state of the random number generator. Note that
+for fully reproducible results \code{data.table::setDTthreads(1)} should be set.}
 }
 \value{
 returns the complete data set including the bootstrap replicates or

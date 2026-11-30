@@ -1,3 +1,7 @@
+# surveysd 2.0.4
+
+* Fixed bug that parameter `seed` of `draw.bootstrap()` had no effect on the drawn bootstrap replicates. The seed was not passed to `rescaled.bootstrap()`, which reset the random number generator (`set.seed(NULL)`) for each `period`, making results not reproducible from run to run. In addition, `rescaled.bootstrap()` with `seed = NULL` now preserves the current state of the random number generator instead of reseeding it randomly. Note that for fully reproducible results `data.table::setDTthreads(1)` should be set.
+
 # surveysd 2.0.0
 * Fixed issue if parameter `period` was type `haven::labelled` in `calc.stError()`.
 * Refactored code to make use of new `data.table` variable `env`. Makes code more readable and stable.

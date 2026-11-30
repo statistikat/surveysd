@@ -139,3 +139,27 @@ test_that("test return", {
   expect_true(ncol(dat.boot) == 2)
 })
 
+test_that("test para - seed", {
+  setDTthreads(1)
+  # with a seed the replicates must be identical
+  boot.1 <- rescaled.bootstrap(
+    eusilc, REP = 2, strata = "db040", cluster = "db030",
+    fpc = "N.households", return.value = "replicates", seed = 42)
+  boot.2 <- rescaled.bootstrap(
+    eusilc, REP = 2, strata = "db040", cluster = "db030",
+    fpc = "N.households", return.value = "replicates", seed = 42)
+  expect_true(isTRUE(all.equal(boot.1, boot.2)))
+
+  # without a seed the current state of the random number generator must be
+  # continued rather than being reset randomly (see set.seed(NULL))
+  set.seed(42)
+  boot.3 <- rescaled.bootstrap(
+    eusilc, REP = 2, strata = "db040", cluster = "db030",
+    fpc = "N.households", return.value = "replicates")
+  boot.4 <- rescaled.bootstrap(
+    eusilc, REP = 2, strata = "db040", cluster = "db030",
+    fpc = "N.households", return.value = "replicates")
+  expect_false(isTRUE(all.equal(boot.3, boot.4)))
+})
+
+

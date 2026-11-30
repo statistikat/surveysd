@@ -42,7 +42,10 @@
 #'   0-1 values which indicate if a PSU was selected for each bootstrap replicate.
 #'   Each of the data.tables corresponds to one of the sampling stages. First entry
 #'   in the list corresponds to the first sampling stage and so on.
-#' @param seed integer specifying the seed for the random number generator.
+#' @param seed integer specifying the seed for the random number generator. If
+#'   `NULL` (the default), the seed is not changed and the bootstrap replicates
+#'   are drawn using the current state of the random number generator. Note that
+#'   for fully reproducible results `data.table::setDTthreads(1)` should be set.
 #' 
 #' @details For specifying multistage sampling designs the column names in
 #' `strata`,`cluster` and `fpc` need to be seperated by ">".\cr
@@ -142,7 +145,11 @@ rescaled.bootstrap <- function(
       check.input(seed, input.name = "seed", input.length=1, input.type="numeric")
     }
   }
-  set.seed(seed) 
+  # only set the seed if one was supplied, otherwise the current state of the
+  # random number generator (e.g. set by the caller) is preserved
+  if (!is.null(seed)) {
+    set.seed(seed)
+  }
   
   # prepare input
   removeCols <- c()  

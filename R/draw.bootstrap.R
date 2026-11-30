@@ -50,7 +50,13 @@
 #' @param pid column in `dat` specifying the personal identifier. This
 #'   identifier needs to be unique for each person throught the whole data set.
 #'   Can be `NULL`.
-#' @param seed integer specifying the seed for the random number generator.
+#' @param seed integer specifying the seed for the random number generator. If
+#'   `NULL` (the default), the seed is not changed and the bootstrap replicates
+#'   are drawn using the current state of the random number generator. If a seed
+#'   is given, it is set once before drawing, so that replicates for all
+#'   `periods` and sampling stages are drawn from the same (reproducible) stream
+#'   of random numbers. Note that for fully reproducible results
+#'   `data.table::setDTthreads(1)` should be set.
 #' @param already.selected list of data.tables indicating if record was drawn
 #' in previous `period`. `length(already.selected)` must be equal to 
 #' the number of sampling stages specified. See [get.selection()] for an example. 
@@ -102,7 +108,10 @@
 #' stratification.
 #' \cr
 #' Bootstrap replicates are drawn for each survey period consecutively (`period`) using the
-#' function [rescaled.bootstrap].
+#' function [rescaled.bootstrap]. If `seed` is supplied it is set once at the
+#' beginning, so that the replicates of all periods are drawn from one single
+#' stream of random numbers. Note that for fully reproducible results across
+#' sessions and machines `data.table::setDTthreads(1)` should be set.
 #' Bootstrap replicates are drawn consistently in the way that in each `period` and
 #' sampling stage always \eqn{\lfloor n/2 \rfloor} clusters are selected in each strata.
 #' \cr
@@ -234,9 +243,11 @@ draw.bootstrap <- function(
   removeCols <- c()
 
   # check seed
+  seed.pass <- FALSE
   if(!is.null(seed)){
     check.input(seed, input.name = "seed", input.length=1, input.type="numeric")
     set.seed(seed)
+    seed.pass <- TRUE
   }
 
   # check REP
@@ -448,7 +459,11 @@ draw.bootstrap <- function(
                                    REP = REP, strata = strata_design, cluster = cluster_design,
                                    fpc = totals_design, single.PSU = single.PSU, return.value = c("replicates","selection"),
                                    already.selected = dat_selection_prev,
+                                   # pass the seed only to the first period, subsequent periods
+                                   # continue the same random number generator stream
+                                   seed = if (seed.pass) seed else NULL,
                                    run.input.checks = FALSE)
+    seed.pass <- FALSE
     dat[period == p, c(w.names) := dat_boot$replicates, env = list(period = period)]
     dat_selection_prev <- dat_boot$selection
     rm(dat_boot)
