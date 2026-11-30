@@ -61,16 +61,16 @@ dat = data.frame(
 )
 dat
 #>       weight household
-#> 1  4.7813119         c
-#> 2  3.5922757         a
-#> 3  0.2989931         c
-#> 4  1.3826568         a
-#> 5  0.4640565         c
-#> 6  1.0878661         c
-#> 7  0.6580569         c
-#> 8  0.4801766         b
-#> 9  1.6592395         b
-#> 10 8.0503568         b
+#> 1  0.8210882         a
+#> 2  0.2536473         a
+#> 3  1.2265763         b
+#> 4  3.5370689         c
+#> 5  0.1752506         a
+#> 6  0.3868409         c
+#> 7  0.4395651         a
+#> 8  4.4332161         c
+#> 9  0.9413207         a
+#> 10 0.2706252         c
 
 ## create targets (same lenght as classLabels!)
 targets <- 3:5
@@ -79,16 +79,16 @@ targets <- 3:5
 new_weight <- ipf_step(dat$weight, dat$household, targets)
 cbind(dat, new_weight)
 #>       weight household new_weight
-#> 1  4.7813119         c  3.2792354
-#> 2  3.5922757         a  2.1662258
-#> 3  0.2989931         c  0.2050627
-#> 4  1.3826568         a  0.8337742
-#> 5  0.4640565         c  0.3182705
-#> 6  1.0878661         c  0.7461068
-#> 7  0.6580569         c  0.4513246
-#> 8  0.4801766         b  0.1884935
-#> 9  1.6592395         b  0.6513352
-#> 10 8.0503568         b  3.1601713
+#> 1  0.8210882         a  0.9362921
+#> 2  0.2536473         a  0.2892356
+#> 3  1.2265763         b  4.0000000
+#> 4  3.5370689         c  2.0498209
+#> 5  0.1752506         a  0.1998393
+#> 6  0.3868409         c  0.2241841
+#> 7  0.4395651         a  0.5012389
+#> 8  4.4332161         c  2.5691609
+#> 9  0.9413207         a  1.0733940
+#> 10 0.2706252         c  0.1568341
 
 ## check solution
 xtabs(new_weight ~ dat$household)
@@ -100,16 +100,16 @@ xtabs(new_weight ~ dat$household)
 ipf_step_ref(dat$weight, dat$household, targets)
 dat
 #>       weight household
-#> 1  3.2792354         c
-#> 2  2.1662258         a
-#> 3  0.2050627         c
-#> 4  0.8337742         a
-#> 5  0.3182705         c
-#> 6  0.7461068         c
-#> 7  0.4513246         c
-#> 8  0.1884935         b
-#> 9  0.6513352         b
-#> 10 3.1601713         b
+#> 1  0.9362921         a
+#> 2  0.2892356         a
+#> 3  4.0000000         b
+#> 4  2.0498209         c
+#> 5  0.1998393         a
+#> 6  0.2241841         c
+#> 7  0.5012389         a
+#> 8  2.5691609         c
+#> 9  1.0733940         a
+#> 10 0.1568341         c
 
 ############# multidimensional ipu ##############
 
@@ -125,15 +125,15 @@ cf <- combine_factors(tips, con)
 cbind(tips, cf)[sample(nrow(tips), 10, replace = TRUE),]
 #>       time    sex smoker day cf
 #> 2    Lunch   Male    Yes Mon  8
+#> 2.1  Lunch   Male    Yes Mon  8
+#> 3    Lunch   Male     No Tue 20
+#> 3.1  Lunch   Male     No Tue 20
 #> 1   Dinner Female     No Sun  9
 #> 1.1 Dinner Female     No Sun  9
-#> 2.1  Lunch   Male    Yes Mon  8
-#> 2.2  Lunch   Male    Yes Mon  8
 #> 1.2 Dinner Female     No Sun  9
-#> 2.3  Lunch   Male    Yes Mon  8
-#> 2.4  Lunch   Male    Yes Mon  8
-#> 2.5  Lunch   Male    Yes Mon  8
 #> 1.3 Dinner Female     No Sun  9
+#> 1.4 Dinner Female     No Sun  9
+#> 1.5 Dinner Female     No Sun  9
 
 ## adjust weights
 weight <- rnorm(nrow(tips)) + 5

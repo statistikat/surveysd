@@ -115,7 +115,13 @@ draw.bootstrap(
 
 - seed:
 
-  integer specifying the seed for the random number generator.
+  integer specifying the seed for the random number generator. If `NULL`
+  (the default), the seed is not changed and the bootstrap replicates
+  are drawn using the current state of the random number generator. If a
+  seed is given, it is set once before drawing, so that replicates for
+  all `periods` and sampling stages are drawn from the same
+  (reproducible) stream of random numbers. Note that for fully
+  reproducible results `data.table::setDTthreads(1)` should be set.
 
 - already.selected:
 
@@ -182,9 +188,13 @@ housholds are drawn in each municipality without stratification.
 Bootstrap replicates are drawn for each survey period consecutively
 (`period`) using the function
 [rescaled.bootstrap](https://statistikat.github.io/surveysd/reference/rescaled.bootstrap.md).
-Bootstrap replicates are drawn consistently in the way that in each
-`period` and sampling stage always \\\lfloor n/2 \rfloor\\ clusters are
-selected in each strata.  
+If `seed` is supplied it is set once at the beginning, so that the
+replicates of all periods are drawn from one single stream of random
+numbers. Note that for fully reproducible results across sessions and
+machines `data.table::setDTthreads(1)` should be set. Bootstrap
+replicates are drawn consistently in the way that in each `period` and
+sampling stage always \\\lfloor n/2 \rfloor\\ clusters are selected in
+each strata.  
 This ensures that the bootstrap replicates follow the same logic as the
 sampled households, making the bootstrap replicates more comparable to
 the actual sample units.  

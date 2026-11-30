@@ -53,13 +53,13 @@ dat_boot_calib <- recalib(dat_boot, conP.var = "gender", conH.var = "region",
 dat_boot_calib[1:5, .(year, povertyRisk, gender, pWeight, w1, w2, w3, w4)]
 ```
 
-    ##     year povertyRisk gender  pWeight           w1        w2       w3       w4
-    ##    <num>      <lgcl> <fctr>    <num>        <num>     <num>    <num>    <num>
-    ## 1:  2010       FALSE female 504.5696 1008.6905620 0.4538474 1008.691 1008.691
-    ## 2:  2010       FALSE   male 504.5696 1008.6905620 0.4538474 1008.691 1008.691
-    ## 3:  2010       FALSE   male 504.5696 1008.6905620 0.4538474 1008.691 1008.691
-    ## 4:  2010       FALSE female 493.3824    0.4387304 0.4440519  986.326  986.326
-    ## 5:  2010       FALSE   male 493.3824    0.4387304 0.4440519  986.326  986.326
+    ##     year povertyRisk gender  pWeight           w1       w2        w3       w4
+    ##    <num>      <lgcl> <fctr>    <num>        <num>    <num>     <num>    <num>
+    ## 1:  2010       FALSE female 504.5696 1022.0731244 1024.638 0.4486785 1008.691
+    ## 2:  2010       FALSE   male 504.5696 1022.0731244 1024.638 0.4486785 1008.691
+    ## 3:  2010       FALSE   male 504.5696 1022.0731244 1024.638 0.4486785 1008.691
+    ## 4:  2010       FALSE female 493.3824    0.4447734 1002.699 0.4387304  986.326
+    ## 5:  2010       FALSE   male 493.3824    0.4447734 1002.699 0.4387304  986.326
 
 ### Estimate with respect to a grouping variable
 
@@ -75,12 +75,12 @@ err.est$Estimates
     ## Key: <year, n, N, gender, estimate_type>
     ##     year     n       N gender estimate_type val_povertyRisk stE_povertyRisk
     ##    <num> <int>   <num> <fctr>        <char>           <num>           <num>
-    ## 1:  2010  7267 3979572   male        direct        12.02660       0.5716172
-    ## 2:  2010  7560 4202650 female        direct        16.73351       0.6114468
-    ## 3:  2010 14827 8182222   <NA>        direct        14.44422       0.5655682
-    ## 4:  2011  7267 3979572   male        direct        12.81921       0.5777671
-    ## 5:  2011  7560 4202650 female        direct        16.62488       0.4972142
-    ## 6:  2011 14827 8182222   <NA>        direct        14.77393       0.5025427
+    ## 1:  2010  7267 3979572   male        direct        12.02660       0.5429940
+    ## 2:  2010  7560 4202650 female        direct        16.73351       0.7274640
+    ## 3:  2010 14827 8182222   <NA>        direct        14.44422       0.6262570
+    ## 4:  2011  7267 3979572   male        direct        12.81921       0.7012096
+    ## 5:  2011  7560 4202650 female        direct        16.62488       0.6439362
+    ## 6:  2011 14827 8182222   <NA>        direct        14.77393       0.6535843
 
 The output contains estimates (`val_povertyRisk`) as well as standard
 errors (`stE_povertyRisk`) measured in percent. The rows with
@@ -110,12 +110,12 @@ head(err.est$Estimates)
     ## 6:  2010   484 282307.3 female   Salzburg        direct       17.939382
     ##    stE_povertyRisk
     ##              <num>
-    ## 1:        3.271201
-    ## 2:        3.424564
-    ## 3:        3.132749
-    ## 4:        3.543765
-    ## 5:        1.290445
-    ## 6:        3.303418
+    ## 1:        3.832161
+    ## 2:        3.245929
+    ## 3:        1.872531
+    ## 4:        3.112883
+    ## 5:        1.808193
+    ## 6:        2.580899
 
 ``` r
 

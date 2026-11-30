@@ -1,5 +1,5 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   error_estimation: error_estimation.html
@@ -7,7 +7,7 @@ articles:
   methodology: methodology.html
   raowu: raowu.html
   surveysd: surveysd.html
-last_built: 2026-06-11T15:23Z
+last_built: 2026-11-30T09:13Z
 urls:
   reference: https://statistikat.github.io/surveysd/reference
   article: https://statistikat.github.io/surveysd/articles

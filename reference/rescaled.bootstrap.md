@@ -95,7 +95,11 @@ rescaled.bootstrap(
 
 - seed:
 
-  integer specifying the seed for the random number generator.
+  integer specifying the seed for the random number generator. If `NULL`
+  (the default), the seed is not changed and the bootstrap replicates
+  are drawn using the current state of the random number generator. Note
+  that for fully reproducible results `data.table::setDTthreads(1)`
+  should be set.
 
 ## Value
 

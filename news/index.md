@@ -1,5 +1,20 @@
 # Changelog
 
+## surveysd 2.0.4
+
+- Fixed bug that parameter `seed` of
+  [`draw.bootstrap()`](https://statistikat.github.io/surveysd/reference/draw.bootstrap.md)
+  had no effect on the drawn bootstrap replicates. The seed was not
+  passed to
+  [`rescaled.bootstrap()`](https://statistikat.github.io/surveysd/reference/rescaled.bootstrap.md),
+  which reset the random number generator (`set.seed(NULL)`) for each
+  `period`, making results not reproducible from run to run. In
+  addition,
+  [`rescaled.bootstrap()`](https://statistikat.github.io/surveysd/reference/rescaled.bootstrap.md)
+  with `seed = NULL` now preserves the current state of the random
+  number generator instead of reseeding it randomly. Note that for fully
+  reproducible results `data.table::setDTthreads(1)` should be set.
+
 ## surveysd 2.0.0
 
 CRAN release: 2025-08-26
