@@ -283,10 +283,10 @@ recalib <- function(
   vars <- c(period, unique(unlist(c(conP.var, conH.var, conPnames, conHnames))))
   vars.class <- unlist(lapply(dat[, mget(vars)], function(z) {
     z.class <- class(z)
-    if (z.class[1] %in% c("labelled", "haven_labelled")) {
+    if (z.class[1] %in% c("labelled", "haven_labelled") || is.factor(z)) {
       z.class <- "factor"
     }
-    return(z.class)
+    return(z.class[1])
   }))
   # convert to factor
   for (i in seq_along(vars)) {

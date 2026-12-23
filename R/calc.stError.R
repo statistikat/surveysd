@@ -802,6 +802,8 @@ run.stError <- function(dat, period, var, weights, b.weights = paste0("w", 1:100
     
     # calculate average of estimate over 'period.mean'- periods
     if (!is.null(periodsList)) {
+      # rollMeanC() averages consecutive rows, so rows must be in period order
+      setorderv(var.est, period)
       roll.est <- var.est[, list(
         var_est = rollMeanC(var_est, period.mean, type = "c"),
         period = periodsList
@@ -943,8 +945,8 @@ run.stError <- function(dat, period, var, weights, b.weights = paste0("w", 1:100
     
     if (bias) {
       bias.est <- var.est[help_direct_estimate == FALSE, .(mean = mean(x)), 
-                          by = c(period, z), env = list(x = var_est)]
-      out.z <- merge(out.z, bias.est, by = c(period, z))
+                          by = c(by.eval2), env = list(x = var_est)]
+      out.z <- merge(out.z, bias.est, by = c(by.eval2))
     }
     
     # define size groups - groups with zero size do not fall under size-output
